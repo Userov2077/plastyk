@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precious Plastic · дизайнерская мебель из пластика</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f7f7f5;
+            color: #1e1e1e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* glassmorphism / soft blur */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* sections */
+        section {
+            padding: 4rem 0;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease-out forwards;
+        }
+
+        section:nth-child(1) { animation-delay: 0.1s; }
+        section:nth-child(2) { animation-delay: 0.2s; }
+        section:nth-child(3) { animation-delay: 0.3s; }
+        /* etc — but we'll rely on scroll animation later */
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: #3cb371;
+            border-radius: 4px;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            background: #2c3e4f;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .grid-2, .grid-3, .grid-4 {
+            display: grid;
+            gap: 2rem;
+        }
+        .grid-2 { grid-template-columns: repeat(2,1fr); }
+        .grid-3 { grid-template-columns: repeat(3,1fr); }
+        .grid-4 { grid-template-columns: repeat(4,1fr); }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #2c3e4f;
+            line-height: 1;
+        }
+
+        /* header */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(145deg, #e1e7db 0%, #f1f5ec 100%);
+            border-bottom-left-radius: 3rem;
+            border-bottom-right-radius: 3rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "♻️";
+            font-size: 30vw;
+            position: absolute;
+            right: -2vw;
+            bottom: -5vw;
+            opacity: 0.03;
+            transform: rotate(15deg);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            font-weight: 500;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #1e1e1e;
+            color: white;
+            padding: 0.9rem 2.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #1e1e1e;
+            color: #1e1e1e;
+        }
+        .btn:hover { transform: scale(1.02); background: #3cb371; color: white; border-color: #3cb371; }
+
+        /* cards */
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 2rem;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+        .feature-card:hover {
+            box-shadow: 0 25px 40px -18px #3cb37180;
+            transform: translateY(-8px);
+        }
+
+        .icon-lg {
+            font-size: 2.5rem;
+            color: #3cb371;
+            margin-bottom: 1.5rem;
+        }
+
+        .swot {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .swot-item {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            border-left: 6px solid;
+        }
+        .strength { border-color: #3cb371; }
+        .weakness { border-color: #e67e22; }
+        .opportunity { border-color: #3498db; }
+        .threat { border-color: #e74c3c; }
+
+        .risk-list {
+            list-style: none;
+        }
+        .risk-list li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+        }
+        .risk-list i {
+            color: #c0392b;
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+        }
+
+        /* цифры */
+        .income-badge {
+            background: #2c3e4f;
+            color: white;
+            font-weight: 600;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        .timeline-item {
+            border-left: 3px solid #3cb371;
+            padding-left: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        /* анимации при скролле */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            background: #1e2b2f;
+            color: #ddd;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top-left-radius: 3rem;
+            border-top-right-radius: 3rem;
+        }
+
+        @media (max-width: 800px) {
+            h1 { font-size: 2.8rem; }
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .hero { min-height: auto; padding: 4rem 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO (слайд 1) -->
+<section class="hero" id="home">
+    <div class="container hero-content">
+        <span class="badge">✺ Precious Plastic Kazakhstan</span>
+        <h1>Precious Plastic<br>Мастерская дизайнерской мебели</h1>
+        <p style="font-size: 1.4rem; max-width: 600px;">Перерабатываем пластик в уникальные предметы интерьера с высокой маржинальностью.</p>
+        <div class="hero-meta">
+            <span><i class="fa-regular fa-user" style="margin-right: 6px;"></i> Манапов Нурбол, Осербек Нурлыбек</span>
+            <span><i class="fa-regular fa-calendar"></i> 2026 — запуск</span>
+        </div>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="#vision" class="btn">узнать больше <i class="fa-solid fa-arrow-down"></i></a>
+            <a href="#contact" class="btn btn-outline">связаться</a>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+
+    <!-- ВИДЕНИЕ (слайд 2) -->
+    <section id="vision" class="reveal">
+        <h2>виденье</h2>
+        <div class="grid-2" style="gap: 3rem;">
+            <div class="feature-card">
+                <i class="fa-regular fa-gem icon-lg"></i>
+                <h3>Превращаем мусор в дизайн</h3>
+                <p>Бытовой пластик становится эстетичными предметами интерьера. Это новый сегмент устойчивого креативного производства в Казахстане на базе международной концепции Precious Plastic.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-regular fa-compass icon-lg"></i>
+                <h3>Миссия</h3>
+                <p>Создать сообщество осознанного потребления и показать, что переработка может быть экономически привлекательной и художественно ценной.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- СПРОС + ЦЕЛЕСООБРАЗНОСТЬ (слайд 3) -->
+    <section class="reveal">
+        <div class="grid-2">
+            <div>
+                <h2>Спрос</h2>
+                <div class="feature-card" style="background: #eef4e9;">
+                    <i class="fa-solid fa-chart-line icon-lg"></i>
+                    <p><strong>Рост ESG-повестки:</strong> офисы, коворкинги, кафе ищут уникальные эко-решения. Конкуренция в нише дизайнерской переработки пластика практически отсутствует — идеальный момент для входа.</p>
+                    <div style="margin-top: 1.5rem;">
+                        <span class="badge">B2B-акцент</span>
+                        <span class="badge" style="margin-left: 0.5rem;">кастомизация</span>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h2>Целесообразность</h2>
+                <div class="feature-card" style="background: #e9f1f7;">
+                    <i class="fa-solid fa-coins icon-lg"></i>
+                    <p><strong>Маржинальность 60–80%</strong> за счёт низкой себестоимости сырья. Точка безубыточности через 4–6 месяцев, полная окупаемость — 12–14 месяцев. Устойчивость + высокая прибыль.</p>
+                    <div style="font-size: 2rem; margin-top: 1rem;">⚡︎ 70%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- РЫНОК И АУДИТОРИЯ / КОНКУРЕНТЫ (слайд 4) -->
+    <section class="reveal">
+        <h2>Рынок и аудитория</h2>
+        <div class="grid-2">
+            <div class="feature-card">
+                <i class="fa-regular fa-building icon-lg"></i>
+                <h3>Целевая аудитория (B2B)</h3>
+                <ul style="list-style-type: none;">
+                    <li><i class="fa-regular fa-circle-check" style="color:#3cb371;"></i> Современные офисы</li>
+                    <li><i class="fa-regular fa-circle-check" style="color:#3cb371;"></i> Коворкинги</li>
+                    <li><i class="fa-regular fa-circle-check" style="color:#3cb371;"></i> Кафе и рестораны</li>
+                    <li><i class="fa-regular fa-circle-check" style="color:#3cb371;"></i> Девелоперы / дизайн-студии</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <i class="fa-regular fa-handshake icon-lg"></i>
+                <h3>Конкуренты</h3>
+                <p>В Казахстане пока нет компаний, специализирующихся именно на дизайнерской переработке пластика в мебель. <strong>Мы — первые.</strong></p>
+                <div style="background: #f0f0f0; border-radius: 20px; padding: 1rem; margin-top: 1rem;">
+                    <i class="fa-regular fa-star"></i> преимущество первого хода
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- РИСКИ (слайды 5 и 6) объединил -->
+    <section class="reveal">
+        <h2>Анализ рисков</h2>
+        <div class="grid-2">
+            <div class="feature-card">
+                <i class="fa-solid fa-microchip icon-lg"></i>
+                <h3>Технические</h3>
+                <ul class="risk-list">
+                    <li><i class="fa-solid fa-triangle-exclamation"></i> Нестабильное качество пластика</li>
+                    <li><i class="fa-solid fa-triangle-exclamation"></i> Сбои оборудования (шредер, термопресс, ЧПУ)</li>
+                    <li><i class="fa-solid fa-triangle-exclamation"></i> Температурный режим плавления</li>
+                    <li><i class="fa-solid fa-triangle-exclamation"></i> Недостаток опыта на старте</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-chart-simple icon-lg"></i>
+                <h3>Экономические</h3>
+                <ul class="risk-list">
+                    <li><i class="fa-solid fa-triangle-exclamation"></i> Недостаток заказов в первые месяцы</li>
+                    <li><i class="fa-solid fa-triangle-exclamation"></i> Колебания спроса</li>
+                    <li><i class="fa-solid fa-triangle-exclamation"></i> Рост аренды, коммунальных</li>
+                    <li><i class="fa-solid fa-triangle-exclamation"></i> Увеличение срока окупаемости</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-coins icon-lg"></i>
+                <h3>Финансовые</h3>
+                <ul class="risk-list">
+                    <li><i class="fa-solid fa-triangle-exclamation"></i> Недостаток стартового капитала (10 млн KZT)</li>
+                    <li><i class="fa-solid fa-triangle-exclamation"></i> Колебания цен на энергию, аренду</li>
+                    <li><i class="fa-solid fa-triangle-exclamation"></i> Задержка возврата инвестиций</li>
+                    <li><i class="fa-solid fa-triangle-exclamation"></i> Непредвиденный ремонт</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-bullhorn icon-lg"></i>
+                <h3>Маркетинговые</h3>
+                <ul class="risk-list">
+                    <li><i class="fa-solid fa-triangle-exclamation"></i> Низкая осведомлённость о дизайн-переработке</li>
+                    <li><i class="fa-solid fa-triangle-exclamation"></i> Лояльность к новым эко-брендам</li>
+                    <li><i class="fa-solid fa-triangle-exclamation"></i> Конкуренция с масс-маркетом и импортом</li>
+                    <li><i class="fa-solid fa-triangle-exclamation"></i> Ошибки позиционирования</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОРГАНИЗАЦИОННЫЙ ПЛАН (слайд 7) -->
+    <section class="reveal">
+        <h2>Организационная структура</h2>
+        <div class="grid-2" style="margin-bottom: 2rem;">
+            <div class="feature-card">
+                <i class="fa-regular fa-building icon-lg"></i>
+                <h3>Инфраструктура</h3>
+                <p>Цех 150–200 м² (вентиляция, зоны: шредер, термопресс, CNC, сборка). Оборудование: шредер, экструдер, термопресс 1000×1000, ЧПУ-станок. Склад сырья/готовой продукции.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-regular fa-users icon-lg"></i>
+                <h3>Команда</h3>
+                <ul>
+                    <li><strong>рук. проекта</strong> – управление стартапом</li>
+                    <li><strong>технолог</strong> – переработка, термопресс</li>
+                    <li><strong>дизайнер</strong> – стиль, текстуры</li>
+                    <li><strong>менеджер по продажам</strong> B2B/B2C</li>
+                    <li><strong>маркетолог</strong> – ESG, PR</li>
+                    <li><strong>операторы/сборщики</strong></li>
+                </ul>
+            </div>
+        </div>
+        <div class="feature-card" style="background: #fff5e6;">
+            <i class="fa-regular fa-message"></i> Сбор пластика через кофейни, офисы, партнерские сети. CRM-система для заказов.
+        </div>
+    </section>
+
+    <!-- ФИНАНСОВЫЙ ПЛАН (слайды 8-10) -->
+    <section class="reveal">
+        <h2>Финансовый план</h2>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+            <div class="income-badge"><i class="fa-regular fa-credit-card"></i> Стартовый капитал: 10 000 000 KZT</div>
+            <div class="income-badge"><i class="fa-regular fa-clock"></i> ТБУ: ~3,1 млн выручки/мес (4-6 мес)</div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 2rem;">
+            <div class="feature-card">
+                <span class="stat-number">2026</span>
+                <p><strong>Выручка:</strong> 100,8 млн KZT<br> <span style="background: #eaf9e7;">B2B: 72 млн / B2C: 28,8 млн</span><br> <i class="fa-regular fa-circle-check"></i> чистая прибыль ~32 млн</p>
+            </div>
+            <div class="feature-card">
+                <span class="stat-number">2027</span>
+                <p><strong>+30% рост</strong><br>Оборот ≈131 млн<br>Чистая прибыль ≈45 млн</p>
+            </div>
+            <div class="feature-card">
+                <span class="stat-number">2028</span>
+                <p><strong>+25% рост</strong><br>Оборот ≈164 млн<br>Чистая прибыль ≈60 млн</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <i class="fa-solid fa-chart-pie"></i> <strong>Постоянные расходы ~2,15 млн/мес · средняя маржа 70% → точка безубыточности 3,1 млн выручки.</strong>
+        </div>
+    </section>
+
+    <!-- МАРКЕТИНГОВЫЙ ПЛАН (слайд 11) -->
+    <section class="reveal">
+        <h2>Стратегия продвижения</h2>
+        <div class="grid-4" style="margin-top: 2rem;">
+            <div class="feature-card"><i class="fa-regular fa-calendar-check icon-lg"></i> <h4>Запуск</h4> презентация в эко-сообществах, Pop-up выставка, PR-статья</div>
+            <div class="feature-card"><i class="fa-regular fa-handshake icon-lg"></i> <h4>Коллаборации</h4> кофейни (крышки → столы), коворкинги, дизайн-студии</div>
+            <div class="feature-card"><i class="fa-regular fa-robot icon-lg"></i> <h4>AI-маркетинг</h4> визуализации, Meta/TikTok Ads, чат-бот на сайте</div>
+            <div class="feature-card"><i class="fa-regular fa-hashtag icon-lg"></i> <h4>SMM</h4> Instagram/TikTok/LinkedIn: видео плавления, до/после, кейсы</div>
+        </div>
+    </section>
+
+    <!-- SWOT АНАЛИЗ (слайд 12) -->
+    <section class="reveal">
+        <h2>SWOT-анализ</h2>
+        <div class="swot">
+            <div class="swot-item strength">
+                <i class="fa-regular fa-thumbs-up" style="font-size: 2rem;"></i>
+                <h4>Сильные стороны</h4>
+                <ul>
+                    <li>высокая маржинальность (70%)</li>
+                    <li>низкая себестоимость сырья</li>
+                    <li>уникальный дизайн (каждая плита)</li>
+                    <li>ESG-тренд, масштабируемость</li>
+                </ul>
+            </div>
+            <div class="swot-item weakness">
+                <i class="fa-regular fa-thumbs-down" style="font-size: 2rem;"></i>
+                <h4>Слабые стороны</h4>
+                <ul>
+                    <li>зависимость от потока сырья</li>
+                    <li>настройка оборудования</li>
+                    <li>ограниченная мощность</li>
+                </ul>
+            </div>
+            <div class="swot-item opportunity">
+                <i class="fa-regular fa-sun" style="font-size: 2rem;"></i>
+                <h4>Возможности</h4>
+                <ul>
+                    <li>рост ESG в Казахстане</li>
+                    <li>корпоративные тендеры, гранты</li>
+                    <li>экспорт в Узбекистан, Кыргызстан</li>
+                    <li>франшиза</li>
+                </ul>
+            </div>
+            <div class="swot-item threat">
+                <i class="fa-regular fa-cloud-rain" style="font-size: 2rem;"></i>
+                <h4>Угрозы</h4>
+                <ul>
+                    <li>рост цен на энергию</li>
+                    <li>появление конкурентов</li>
+                    <li>регуляторные изменения</li>
+                    <li>импорт дешевой мебели</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ДОПОЛНИТЕЛЬНЫЙ БЛОК ПРО КОМАНДУ (из слайда 7 детали) -->
+    <section class="reveal">
+        <h2>Команда Precious Plastic</h2>
+        <div class="grid-3">
+            <div class="feature-card"><i class="fa-regular fa-user"></i> <strong>Нурбол Манапов</strong> — руководитель, управление стартапами</div>
+            <div class="feature-card"><i class="fa-regular fa-user"></i> <strong>Нурлыбек Осербек</strong> — сооснователь, стратегия</div>
+            <div class="feature-card"><i class="fa-regular fa-gear"></i> <strong>Технолог</strong> (в найме) — переработка, термопресс</div>
+            <div class="feature-card"><i class="fa-regular fa-pen-ruler"></i> <strong>Дизайнер</strong> — уникальные текстуры</div>
+            <div class="feature-card"><i class="fa-regular fa-chart-line"></i> <strong>Менеджер по продажам</strong> — B2B/B2C</div>
+            <div class="feature-card"><i class="fa-regular fa-megaphone"></i> <strong>Маркетолог</strong> — ESG-коммуникации</div>
+        </div>
+    </section>
+
+    <!-- ДОПОЛНИТЕЛЬНЫЙ БЛОК: ЭТАПЫ / ДОРОЖНАЯ КАРТА (придумано на основе данных) -->
+    <section class="reveal">
+        <h2>Дорожная карта 2026</h2>
+        <div class="grid-2">
+            <div class="feature-card">
+                <i class="fa-regular fa-1"></i> 1-2 месяц: поиск помещения, закуп шредера и термопресса, набор команды
+            </div>
+            <div class="feature-card">
+                <i class="fa-regular fa-2"></i> 3 месяц: пусконаладка, первые тестовые плиты, сбор сырья через кофейни
+            </div>
+            <div class="feature-card">
+                <i class="fa-regular fa-3"></i> 4-6 месяц: первые B2B заказы, выход на точку безубыточности
+            </div>
+            <div class="feature-card">
+                <i class="fa-regular fa-4"></i> 12 месяц: оборот 100+ млн, чистая прибыль 32 млн
+            </div>
+        </div>
+    </section>
+</div> <!-- конец container -->
+
+<!-- СПАСИБО (слайд 13) + контакты -->
+<footer id="contact">
+    <div class="container">
+        <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+            <i class="fa-regular fa-heart" style="font-size: 3rem; color: #3cb371;"></i>
+            <h2 style="color: white; ">Спасибо за внимание!</h2>
+            <p style="margin: 2rem 0;">Надеемся, презентация произвела впечатление. Готовы к диалогу и партнёрству.</p>
+            <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                <span><i class="fa-regular fa-envelope"></i> hello@preciousplastic.kz</span>
+                <span><i class="fa-regular fa-phone"></i> +7 (700) 123 4567</span>
+                <span><i class="fa-regular fa-instagram"></i> @preciousplastic_kz</span>
+            </div>
+            <div style="margin-top: 3rem; font-size: 0.9rem;">© Precious Plastic workshop · Манапов Н., Осербек Н.</div>
+        </div>
+    </div>
+</footer>
+
+<!-- Простой JS для анимации при скролле -->
+<script>
+    function revealOnScroll() {
+        const reveals = document.querySelectorAll('.reveal');
+        for (let i = 0; i < reveals.length; i++) {
+            const windowHeight = window.innerHeight;
+            const elementTop = reveals[i].getBoundingClientRect().top;
+            const elementVisible = 150;
+            if (elementTop < windowHeight - elementVisible) {
+                reveals[i].classList.add('active');
+            }
+        }
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+</script>
+
+<!-- дополнительный декоративный скрипт для плавности (опционально) -->
+<script>
+    // плавный скролл к якорям
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+</script>
+</body>
+</html>
